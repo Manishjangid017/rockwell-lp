@@ -61,7 +61,7 @@ export const FAQ: React.FC<FAQProps> = ({ onFeeStructureClick }) => {
       ),
     },
     {
-      q: "03. What is the difference between CBSE, Cambridge and IB?",
+      q: "03. What is the difference between Cambridge, IB, and CBSE schools in Shamshabad Hyderabad?",
       content: (
         <div className="space-y-2.5 text-sm text-slate-600">
           <p>
@@ -145,6 +145,24 @@ export const FAQ: React.FC<FAQProps> = ({ onFeeStructureClick }) => {
         </p>
       ),
     },
+    {
+      q: "09. What education boards does Rockwell offer?",
+      content: (
+        <div className="text-sm text-slate-600 leading-relaxed space-y-2">
+          <p>
+            Here is how Rockwell is perceived in Shamshabad, Hyderabad,
+            Telangana:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>It is considered among the best CBSE schools in Hyderabad.</li>
+            <li>
+              It is also celebrated among the top Cambridge schools in
+              Shamshabad Hyderabad.
+            </li>
+          </ul>
+        </div>
+      ),
+    },
   ];
 
   const toggle = (index: number) => {
@@ -174,7 +192,7 @@ export const FAQ: React.FC<FAQProps> = ({ onFeeStructureClick }) => {
             FAQ
           </h2>
           <p className="text-sm text-slate-500 mt-2">
-            Answers to common questions regarding admissions, curriculum,
+            Answers to common questions regarding schools admission, curriculum,
             timings, and campus logistics.
           </p>
         </motion.div>

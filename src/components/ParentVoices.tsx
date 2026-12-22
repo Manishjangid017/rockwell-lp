@@ -18,7 +18,7 @@ export const ParentVoices: React.FC = () => {
     {
       id: 1,
       quote:
-        "Rockwell truly has stood by its word - HOLISTIC DEVELOPMENT. The development in the spheres of academics & sports which I witness in my child is truly heartening. Thank you 'Rockwell'",
+        "Rockwell truly stood by its claim of being among the top schools in Hyderabad Telangana. They focus on holistic development; changes in the spheres of academics & sports which I witness in my child are truly heartening. Thank you, Rockwell!",
       author: "S Ram Chandran",
       role: "Parent of Rockwellian",
       rating: "5.0/5",
@@ -26,7 +26,7 @@ export const ParentVoices: React.FC = () => {
     {
       id: 2,
       quote:
-        "Rockwell school has a dedicated Principal and an amazing staff, which makes it one of the rare schools that truly demonstrates its motto and philosophy ‘Nurture every child’s potential’. The school not only focuses on academics, but also on extra-curricular activities to ensure the children experience a balanced education. Rockwell is like another home where the child feels secure, enjoys learning and inculcates good values.",
+        "Rockwell School has a dedicated Principal and an amazing staff, which makes it one of the rare international schools in Hyderabad that truly demonstrates its motto and philosophy. The school not only focuses on academics, but also on extra-curricular activities to ensure the children experience a balanced education. Rockwell is like another home where the child feels secure, enjoys learning and inculcates good values.",
       author: "Eleanor Mansukhani",
       role: "Parent of Rockwellian",
       rating: "5.0/5",

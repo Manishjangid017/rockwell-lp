@@ -63,7 +63,8 @@ export const WhyRockwell: React.FC = () => {
             What sets us apart
           </h2>
           <p className="text-base sm:text-lg text-slate-600 font-normal">
-            A peek into the highlights of Rockwell International School
+            A peek into the highlights of Rockwell International School and what
+            differentiates us from other schools in Hyderabad.
           </p>
         </motion.div>
 
