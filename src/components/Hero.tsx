@@ -29,7 +29,15 @@ interface HeroProps {
   onFeeStructureClick?: () => void;
   onFormSubmit?: (data: ThankYouData) => void;
 }
+const INDIAN_PHONE_REGEX = /^[6-9]\d{9}$/;
 
+const normalizeIndianPhone = (rawValue: any) => {
+  let digits = rawValue.replace(/\D/g, "");
+  if (digits.startsWith("91") && digits.length > 10) {
+    digits = digits.slice(2);
+  }
+  return digits.slice(0, 10);
+};
 export const Hero: React.FC<HeroProps> = ({
   onApplyClick,
   onBrochureClick,
@@ -57,7 +65,29 @@ export const Hero: React.FC<HeroProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [consentChecked, setConsentChecked] = useState(false);
+  const [consentChecked, setConsentChecked] = useState(true);
+  const [phoneError, setPhoneError] = useState("");
+
+  const handlePhoneChange = (e: any) => {
+    const cleaned = normalizeIndianPhone(e.target.value);
+    setPhone(cleaned);
+
+    if (phoneError && (!cleaned || INDIAN_PHONE_REGEX.test(cleaned))) {
+      setPhoneError("");
+    }
+  };
+
+  const handlePhoneBlur = () => {
+    if (!phone) {
+      setPhoneError("Phone number is required.");
+    } else if (!INDIAN_PHONE_REGEX.test(phone)) {
+      setPhoneError(
+        "Enter a valid 10-digit Indian mobile number (starts with 6–9).",
+      );
+    } else {
+      setPhoneError("");
+    }
+  };
   const CRM_API_URL = "https://crm.mediagarh.com/CRM/api/leads/create";
   const CRM_API_KEY =
     "b62d20f5cd5e82d3ee1cfe7fc85cccbbe43db37e36830923557c912602afe023";
@@ -577,9 +607,16 @@ export const Hero: React.FC<HeroProps> = ({
                       type="tel"
                       name="phone"
                       required
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      maxLength={10}
+                      pattern="[6-9][0-9]{9}"
+                      title="Enter a 10-digit Indian mobile number starting with 6, 7, 8, or 9"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 98765 43210"
+                      onChange={handlePhoneChange}
+                      onBlur={handlePhoneBlur}
+                      placeholder="98765 43210"
+                      aria-invalid={Boolean(phoneError)}
                       className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-[#2F5D9F] focus:ring-3 focus:ring-[#2F5D9F]/10 transition-all"
                     />
                   </div>
