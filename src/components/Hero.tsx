@@ -6,30 +6,26 @@ import {
   Phone,
   Mail,
   GraduationCap,
-  CheckCircle2,
   ShieldCheck,
-  MapPin,
-  Clock,
 } from "lucide-react";
 import { motion, useInView, type Variants } from "framer-motion";
-import { CurriculumLogos } from "./CurriculumLogos.tsx";
-import heroCampusImage from "../assets/images/rockwell_school_hero.jpg";
 import type { ThankYouData } from "./ThankYouPage.tsx";
 import {
   BROCHURE_PDF_URL,
   FEE_STRUCTURE_PDF_URL,
   triggerPdfDownload,
 } from "../App.tsx";
-import cbseLocalLogo from "../assets/images/cbse_logo.jpg";
-import cambridgeLocalLogo from "../assets/images/cambridge_logo.svg";
 import heroVideo from "../assets/ROCKWELL_2.0.mp4";
+
 interface HeroProps {
   onApplyClick: () => void;
   onBrochureClick: () => void;
   onFeeStructureClick?: () => void;
   onFormSubmit?: (data: ThankYouData) => void;
 }
+
 const INDIAN_PHONE_REGEX = /^[6-9]\d{9}$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const normalizeIndianPhone = (rawValue: any) => {
   let digits = rawValue.replace(/\D/g, "");
@@ -38,6 +34,7 @@ const normalizeIndianPhone = (rawValue: any) => {
   }
   return digits.slice(0, 10);
 };
+
 export const Hero: React.FC<HeroProps> = ({
   onApplyClick,
   onBrochureClick,
@@ -67,7 +64,27 @@ export const Hero: React.FC<HeroProps> = ({
   const [errorMessage, setErrorMessage] = useState("");
   const [consentChecked, setConsentChecked] = useState(true);
   const [phoneError, setPhoneError] = useState("");
+  const [emailError, setEmailError] = useState("");
 
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    setEmail(val);
+
+    if (emailError && (!val.trim() || EMAIL_REGEX.test(val.trim()))) {
+      setEmailError("");
+    }
+  };
+
+  const handleEmailBlur = () => {
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setEmailError("Email address is required.");
+    } else if (!EMAIL_REGEX.test(trimmed)) {
+      setEmailError("Enter a valid email address (e.g. parent@example.com).");
+    } else {
+      setEmailError("");
+    }
+  };
   const handlePhoneChange = (e: any) => {
     const cleaned = normalizeIndianPhone(e.target.value);
     setPhone(cleaned);
@@ -108,12 +125,6 @@ export const Hero: React.FC<HeroProps> = ({
     onBrochureClick?.();
   };
 
-  // FEE STRUCTURE CLICK
-  const handleFeeStructureClick = () => {
-    setRequestedDoc("fee_structure");
-    scrollToForm();
-    onFeeStructureClick?.();
-  };
   // FORM SUBMIT
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -127,6 +138,12 @@ export const Hero: React.FC<HeroProps> = ({
       !email.trim()
     ) {
       setErrorMessage("Please fill all required fields.");
+      return;
+    }
+    const trimmedEmail = email.trim();
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setEmailError("Enter a valid email address (e.g. parent@example.com).");
+      setErrorMessage("Please enter a valid email address.");
       return;
     }
     setLoading(true);
@@ -638,12 +655,25 @@ export const Hero: React.FC<HeroProps> = ({
                       type="email"
                       name="email"
                       required
+                      autoComplete="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={handleEmailChange}
+                      onBlur={handleEmailBlur}
                       placeholder="parent@example.com"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-[#2F5D9F] focus:ring-3 focus:ring-[#2F5D9F]/10 transition-all"
+                      aria-invalid={Boolean(emailError)}
+                      className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-3 transition-all ${
+                        emailError
+                          ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10"
+                          : "border-slate-200 focus:border-[#2F5D9F] focus:ring-[#2F5D9F]/10"
+                      }`}
                     />
                   </div>
+
+                  {emailError && (
+                    <p className="mt-1 text-[11px] text-rose-500">
+                      {emailError}
+                    </p>
+                  )}
                 </div>
 
                 {/* =================================================
